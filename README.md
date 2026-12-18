@@ -8,6 +8,8 @@
 
 🌐 **Homepage & Docs / 主页与文档**: <https://hongyan.pro/ai-vcs-helper>
 
+🧩 **JetBrains Marketplace / 插件市场**: <https://plugins.jetbrains.com/plugin/37491-ai-vcs-helper>
+
 ---
 
 ## Highlights / 核心卖点
