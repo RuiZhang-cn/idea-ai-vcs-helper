@@ -1,0 +1,5 @@
+<idea-plugin>
+  <extensions defaultExtensionNs="io.github.ruizhangcn.aivcshelper">
+    <ideaVcsBridge implementation="dev.local.aivcshelper.idea.SvnIdeaVcsBridge"/>
+  </extensions>
+</idea-plugin>

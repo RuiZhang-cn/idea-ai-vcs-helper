@@ -1,0 +1,21 @@
+# Gradle & build outputs
+.gradle/
+.gradle-cache-*/
+.kotlin/
+build/
+out/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Internal design docs & scripts
+docs/
+
+# Logs, dumps & OS files
+*.log
+*.hprof
+.DS_Store
+Thumbs.db

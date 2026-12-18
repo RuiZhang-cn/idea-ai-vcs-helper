@@ -1,0 +1,134 @@
+<idea-plugin>
+  <id>io.github.ruizhangcn.aivcshelper</id>
+  <name>AI VCS Helper</name>
+  <version>1.0.0</version>
+  <vendor url="https://hongyan.pro/ai-vcs-helper">rui</vendor>
+  <description><![CDATA[
+    <p><b>AI VCS Helper</b> &mdash; AI commit assistant for <b>Git and SVN</b> in IntelliJ IDEA. It <b>splits a messy working copy into clean, atomic commits</b>, writes commit messages, <b>masks secrets locally before anything leaves your machine</b>, and resolves <b>3-way merge conflicts</b> with AI behind a <b>double safety gate</b> (conflict-marker check + PSI syntax check). <b>Bring Your Own Key</b>, zero telemetry.</p>
+    <p>
+      <a href="https://hongyan.pro/ai-vcs-helper">Homepage &amp; Docs</a>
+    </p>
+
+    <h3>Highlights</h3>
+    <ul>
+      <li><b>Git + SVN dual engine smart split commit:</b> groups your changes by feature / intent into multiple commits, lets you review and edit each group and message, commits them in order, stops immediately on the first failure (hooks, out-of-date SVN, network) and resumes from where it stopped.</li>
+      <li><b>Local regex secret masking:</b> before any diff is sent to an AI model, a local scanner detects API keys, Bearer / Basic tokens, cloud access keys, JDBC / Redis / MongoDB passwords and PEM private keys, shows the masked findings with line numbers, and lets you send the redacted diff, send as-is, or cancel.</li>
+      <li><b>AI 3-way conflict merge with double gates:</b> base / ours / theirs are merged by AI; results that still contain conflict markers or introduce new PSI syntax errors are automatically downgraded to &quot;uncertain&quot; and never applied silently &mdash; every write requires your confirmation.</li>
+      <li><b>BYOK, zero-telemetry privacy:</b> use your own OpenAI-compatible endpoint (OpenAI, DeepSeek, local Ollama or an intranet gateway). API keys are stored only in the IDE PasswordSafe; the plugin has no backend, no analytics and no telemetry &mdash; requests go straight from your IDE to the endpoint you configure, honoring IDE proxy settings.</li>
+    </ul>
+
+    <h3>Where to find it</h3>
+    <ul>
+      <li><b>Commit tool window:</b> &quot;AI Generate Commit Message&quot; button in the commit message toolbar, plus &quot;AI Split Commit&quot; and &quot;AI Resolve Conflicts&quot; on the commit toolbar.</li>
+      <li><b>Context menus:</b> <i>AI VCS Helper</i> group in the Project view and Changes view.</li>
+      <li><b>Settings:</b> <i>Settings | Tools | AI VCS Helper</i> &mdash; AI profiles, commit style (Conventional Commits / Chinese / custom), language, proxy and sensitive-data rules.</li>
+    </ul>
+
+    <hr/>
+
+    <p><b>AI VCS Helper</b> &mdash; 面向 IntelliJ IDEA 的 <b>Git / SVN</b> AI 提交助手：把杂乱的工作区<b>智能拆分为多笔原子提交</b>并生成提交信息，<b>发送前在本地正则脱敏拦截敏感信息</b>，并以 AI 协助<b>三方冲突合并</b>，结果须通过<b>冲突标记 + PSI 语法双门禁</b>。<b>BYOK 自带密钥，零遥测</b>。</p>
+    <p>
+      <a href="https://hongyan.pro/ai-vcs-helper">插件主页与使用文档</a>
+    </p>
+
+    <h3>核心卖点</h3>
+    <ul>
+      <li><b>Git + SVN 双引擎智能拆分提交：</b>按功能 / 意图把改动分组为多笔提交，每组文件与提交信息均可复核编辑；按顺序提交，任意一笔失败（Hook、SVN 过期、网络异常等）立即中断，修复后可断点续提。</li>
+      <li><b>敏感信息本地正则脱敏拦截：</b>Diff 发送给 AI 前由本地扫描器识别 API Key、Bearer / Basic Token、云厂商 AccessKey、JDBC / Redis / MongoDB 密码与 PEM 私钥，展示带行号的脱敏结果，由你选择「脱敏后发送」「原样发送」或取消。</li>
+      <li><b>三方冲突 AI 合并 + PSI 语法双门禁：</b>AI 基于 base / ours / theirs 合并；结果若残留冲突标记或引入新的 PSI 语法错误，自动降级为「存疑」，绝不静默写回，每次落盘都需你确认。</li>
+      <li><b>BYOK 零遥测隐私架构：</b>使用你自己的 OpenAI 兼容接口（OpenAI、DeepSeek、本地 Ollama 或内网网关）；API Key 仅存于 IDE PasswordSafe；插件无后端、无统计、无遥测，请求从 IDE 直达你配置的地址，并遵循 IDE 代理设置。</li>
+    </ul>
+
+    <h3>入口</h3>
+    <ul>
+      <li><b>提交窗口：</b>提交信息工具栏「AI 生成提交信息」，提交工具栏「AI 拆分提交」「AI 一键解冲突」。</li>
+      <li><b>右键菜单：</b>项目视图与变更视图中的 <i>AI VCS Helper</i> 分组。</li>
+      <li><b>设置：</b><i>Settings | Tools | AI VCS Helper</i>，配置 AI Profile、提交风格（Conventional Commits / 简体中文 / 自定义）、语言、代理与敏感规则。</li>
+    </ul>
+  ]]></description>
+
+  <change-notes><![CDATA[
+    <h3>1.0.0</h3>
+    <ul>
+      <li>First public release.</li>
+      <li>Git + SVN smart split commit with per-group review, ordered execution, fail-fast stop and resume.</li>
+      <li>One-click AI commit message generation from the selected changes in the commit tool window.</li>
+      <li>Local regex sensitive-data scanner with masked preview and redact / send-as-is / cancel choices.</li>
+      <li>AI-assisted 3-way conflict resolution with conflict-marker and PSI syntax safety gates and confirmation-gated apply.</li>
+      <li>BYOK OpenAI-compatible profiles (OpenAI, DeepSeek, Ollama, intranet gateway) with API keys in PasswordSafe and IDE proxy support; zero telemetry.</li>
+    </ul>
+    <h3>1.0.0（中文）</h3>
+    <ul>
+      <li>首个公开版本。</li>
+      <li>Git + SVN 智能拆分提交：分组复核、按序执行、失败即停与断点续提。</li>
+      <li>在提交窗口按勾选改动一键 AI 生成提交信息。</li>
+      <li>本地正则敏感信息扫描：脱敏预览，可选择脱敏发送 / 原样发送 / 取消。</li>
+      <li>AI 协助三方冲突合并：冲突标记 + PSI 语法双门禁，确认后才写回。</li>
+      <li>BYOK OpenAI 兼容配置（OpenAI、DeepSeek、Ollama、内网网关），密钥存 PasswordSafe，支持 IDE 代理；零遥测。</li>
+    </ul>
+  ]]></change-notes>
+  <idea-version since-build="243" until-build="263.*" />
+
+  <depends>com.intellij.modules.platform</depends>
+  <depends>com.intellij.modules.vcs</depends>
+  <depends optional="true" config-file="plugin-git.xml">Git4Idea</depends>
+  <depends optional="true" config-file="plugin-svn.xml">Subversion</depends>
+
+  <extensionPoints>
+    <extensionPoint name="ideaVcsBridge"
+                    interface="dev.local.aivcshelper.spi.IdeaVcsBridge"
+                    dynamic="true"/>
+  </extensionPoints>
+
+  <extensions defaultExtensionNs="com.intellij">
+    <applicationService serviceInterface="dev.local.aivcshelper.spi.SettingsRepository"
+                        serviceImplementation="dev.local.aivcshelper.settings.DefaultSettingsRepository"/>
+    <applicationConfigurable parentId="tools"
+                             id="dev.local.aivcshelper.settings"
+                             displayName="AI VCS Helper"
+                             instance="dev.local.aivcshelper.ui.settings.AiVcsSettingsConfigurable"/>
+    <toolWindow id="AI VCS Helper"
+                anchor="bottom"
+                secondary="false"
+                icon="/icons/ai-vcs-helper.svg"
+                factoryClass="dev.local.aivcshelper.ui.commit.SplitCommitToolWindowFactory"/>
+    <notificationGroup id="AI VCS Helper"
+                       displayType="BALLOON"/>
+  </extensions>
+
+  <actions>
+    <group id="AiVcsHelper.PopupGroup" text="AI VCS Helper" popup="true" icon="/icons/ai-vcs-helper.svg">
+      <action id="AiVcsHelper.GenerateSplitCommit"
+              class="dev.local.aivcshelper.action.GenerateSplitCommitAction"
+              text="生成提交信息（智能拆分）"
+              description="检查 VCS 环境与未纳管文件，并按功能/改动拆分生成多笔提交"/>
+      <action id="AiVcsHelper.ResolveConflict"
+              class="dev.local.aivcshelper.action.ResolveConflictAction"
+              text="一键解决冲突"
+              description="分析当前模块冲突文件并由 AI 协助三方合并"/>
+      <add-to-group group-id="ProjectViewPopupMenu" anchor="last"/>
+      <add-to-group group-id="ChangesViewPopupMenu" anchor="last"/>
+    </group>
+    <action id="AiVcsHelper.GenerateCommitMessage"
+            class="dev.local.aivcshelper.action.GenerateCommitMessageAction"
+            text="AI 生成提交信息"
+            icon="/icons/ai-generate-message.svg"
+            description="根据当前提交窗口勾选的文件及 Diff 自动生成提交信息并填入提交框">
+      <add-to-group group-id="Vcs.MessageActionGroup" anchor="last"/>
+    </action>
+    <action id="AiVcsHelper.CommitToolbarSplit"
+            class="dev.local.aivcshelper.action.GenerateSplitCommitAction"
+            text="AI 拆分提交"
+            icon="/icons/ai-vcs-helper.svg"
+            description="智能拆分为多笔提交">
+      <add-to-group group-id="ChangesView.CommitToolbar" anchor="last"/>
+    </action>
+    <action id="AiVcsHelper.CommitToolbarResolveConflict"
+            class="dev.local.aivcshelper.action.ResolveConflictAction"
+            text="AI 一键解冲突"
+            icon="/icons/ai-resolve-conflict.svg"
+            description="扫描当前冲突文件并由 AI 协助三方合并">
+      <add-to-group group-id="ChangesView.CommitToolbar" anchor="last"/>
+    </action>
+  </actions>
+</idea-plugin>
